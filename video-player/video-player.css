@@ -1,0 +1,548 @@
+/* Modern Video Player Styles */
+/* Minimalist flat design with clean aesthetics */
+
+* {
+    box-sizing: border-box;
+}
+
+.vp-container {
+    position: relative;
+    width: 100%;
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.vp-video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    background: #000;
+}
+
+.vp-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Loading Overlay */
+.vp-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.vp-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: vp-spin 0.8s linear infinite;
+}
+
+@keyframes vp-spin {
+    to { transform: rotate(360deg); }
+}
+
+.vp-loading-text {
+    color: #fff;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Error Overlay */
+.vp-error {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    padding: 20px;
+    text-align: center;
+}
+
+.vp-error-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.vp-error-message {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.vp-error-details {
+    color: #aaa;
+    font-size: 14px;
+    max-width: 400px;
+}
+
+/* Big Play Button */
+.vp-big-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 5;
+}
+
+.vp-big-play:hover {
+    background: #fff;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.vp-big-play svg {
+    width: 36px;
+    height: 36px;
+    fill: #000;
+    margin-left: 4px;
+}
+
+/* Controls */
+.vp-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    padding: 40px 16px 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 20;
+}
+
+.vp-controls.vp-visible {
+    opacity: 1;
+}
+
+.vp-video-wrapper:hover .vp-controls {
+    opacity: 1;
+}
+
+/* Progress Bar */
+.vp-progress-bar {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    position: relative;
+    margin-bottom: 12px;
+    border-radius: 2px;
+    transition: height 0.2s ease;
+}
+
+.vp-progress-bar:hover {
+    height: 7px;
+}
+
+.vp-progress-filled {
+    height: 100%;
+    background: #fff;
+    width: 0;
+    border-radius: 2px;
+    position: relative;
+}
+
+.vp-progress-handle {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.vp-progress-bar:hover .vp-progress-handle {
+    opacity: 1;
+}
+
+/* Control Buttons */
+.vp-control-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vp-left-controls,
+.vp-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vp-control-buttons button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+    position: relative;
+}
+
+.vp-control-buttons button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.vp-control-buttons button svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+}
+
+/* Rewind and Forward buttons */
+.vp-rewind,
+.vp-forward {
+    position: relative;
+}
+
+.vp-rewind span,
+.vp-forward span {
+    position: absolute;
+    font-size: 10px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+/* Volume Control */
+.vp-volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vp-volume-slider {
+    width: 60px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    transition: width 0.2s ease;
+}
+
+.vp-volume-slider:hover {
+    width: 80px;
+}
+
+.vp-volume-filled {
+    height: 100%;
+    background: #fff;
+    width: 100%;
+    border-radius: 2px;
+    position: relative;
+}
+
+.vp-volume-handle {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.vp-volume-slider:hover .vp-volume-handle {
+    opacity: 1;
+}
+
+/* Time Display */
+.vp-time {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0 4px;
+    white-space: nowrap;
+}
+
+.vp-time-separator {
+    opacity: 0.6;
+}
+
+/* Settings Menus */
+.vp-menu {
+    position: absolute;
+    bottom: 70px;
+    right: 16px;
+    background: rgba(28, 28, 28, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+    z-index: 30;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.vp-menu.vp-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.vp-menu-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.vp-menu-content {
+    padding: 8px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.vp-menu-item {
+    width: 100%;
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vp-menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.vp-menu-item.vp-active {
+    color: #4a9eff;
+    font-weight: 500;
+}
+
+.vp-menu-item svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.vp-menu-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 4px 0;
+}
+
+.vp-upload-subtitle {
+    color: #4a9eff;
+}
+
+/* Fullscreen Mode */
+.vp-container.vp-fullscreen {
+    border-radius: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .vp-controls {
+        padding: 30px 12px 12px;
+    }
+    
+    .vp-control-buttons button svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .vp-control-buttons {
+        gap: 4px;
+    }
+    
+    .vp-left-controls,
+    .vp-right-controls {
+        gap: 4px;
+    }
+    
+    .vp-time {
+        font-size: 12px;
+    }
+    
+    .vp-volume-slider {
+        width: 40px;
+    }
+    
+    .vp-volume-slider:hover {
+        width: 60px;
+    }
+    
+    .vp-big-play {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .vp-big-play svg {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .vp-menu {
+        right: 8px;
+        bottom: 60px;
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vp-control-buttons button {
+        padding: 6px;
+    }
+    
+    .vp-control-buttons button svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .vp-time {
+        font-size: 11px;
+    }
+    
+    /* Hide some controls on very small screens */
+    .vp-volume-control {
+        display: none;
+    }
+}
+
+/* Scrollbar for menus */
+.vp-menu-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vp-menu-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.vp-menu-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.vp-menu-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Demo page styles */
+body {
+    margin: 0;
+    padding: 20px;
+    background: #f5f5f5;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.demo-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.demo-container h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+#videoPlayer {
+    margin-bottom: 30px;
+}
+
+.demo-controls {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.demo-controls h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.demo-controls button {
+    background: #4a9eff;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.demo-controls button:hover {
+    background: #357abd;
+}
