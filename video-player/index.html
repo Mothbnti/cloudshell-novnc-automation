@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Video Player - Demo</title>
+    <link rel="stylesheet" href="video-player.css">
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🎬 Modern Cross-Browser Video Player</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">
+            A fully-featured, responsive video player with HLS support, multiple subtitles, and user uploads
+        </p>
+        
+        <div id="videoPlayer"></div>
+        
+        <!-- Demo Controls -->
+        <div class="demo-controls">
+            <h3>🎮 Demo Controls</h3>
+            <p style="color: #666; font-size: 14px; margin-bottom: 20px;">
+                Try loading different video sources below, or use the player's built-in controls to manage quality and subtitles.
+            </p>
+            
+            <div class="input-group">
+                <label>Video Source URL:</label>
+                <input type="text" id="videoUrl" placeholder="Enter video URL" value="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8">
+            </div>
+            
+            <div class="input-group">
+                <label>Video Type:</label>
+                <select id="videoType">
+                    <option value="application/x-mpegURL">HLS Stream (.m3u8)</option>
+                    <option value="video/mp4">MP4 Video</option>
+                </select>
+            </div>
+            
+            <button onclick="loadVideo()">🔄 Load Video</button>
+            
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
+                <h4 style="margin-top: 0;">⌨️ Keyboard Shortcuts</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 13px; color: #666;">
+                    <div><strong>Space/K:</strong> Play/Pause</div>
+                    <div><strong>←/→:</strong> Skip 5s</div>
+                    <div><strong>J/L:</strong> Skip 10s</div>
+                    <div><strong>M:</strong> Mute</div>
+                    <div><strong>F:</strong> Fullscreen</div>
+                    <div><strong>C:</strong> Subtitles</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd;">
+                <h4 style="margin-top: 0;">✨ Features</h4>
+                <ul style="font-size: 14px; color: #666; line-height: 1.8;">
+                    <li>✅ Cross-browser HLS & MP4 playback</li>
+                    <li>✅ Multiple video quality sources with auto-fallback</li>
+                    <li>✅ Remote subtitles with multi-language support</li>
+                    <li>✅ User subtitle upload (.VTT, .SRT)</li>
+                    <li>✅ Full playback controls & keyboard shortcuts</li>
+                    <li>✅ 15-second skip forward/backward</li>
+                    <li>✅ Responsive design for all devices</li>
+                    <li>✅ Elegant loading & error states</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include HLS.js for HLS support -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    
+    <!-- Include the video player -->
+    <script src="video-player.js"></script>
+    
+    <script>
+        // Initialize player with demo video
+        const player = new VideoPlayer('videoPlayer', {
+            sources: [
+                {
+                    src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+                    type: 'application/x-mpegURL',
+                    label: 'HD Quality'
+                }
+            ],
+            subtitles: [
+                // Add your subtitle URLs here
+                // {
+                //     src: 'https://example.com/subtitles-en.vtt',
+                //     srclang: 'en',
+                //     label: 'English'
+                // }
+            ],
+            width: '100%',
+            height: 'auto',
+            autoplay: false
+        });
+
+        // Function to load custom video from demo controls
+        function loadVideo() {
+            const url = document.getElementById('videoUrl').value;
+            const type = document.getElementById('videoType').value;
+            
+            if (url) {
+                player.loadVideo([{
+                    src: url,
+                    type: type,
+                    label: 'Custom Source'
+                }]);
+            } else {
+                alert('Please enter a video URL');
+            }
+        }
+        
+        // Log player instance to console for debugging
+        console.log('Video Player initialized:', player);
+        console.log('Try: player.togglePlay(), player.skip(15), player.toggleMute()');
+    </script>
+</body>
+</html>
